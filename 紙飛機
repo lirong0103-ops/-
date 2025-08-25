@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表格示例</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            padding: 10px;
+        }
+
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            font-size: 16px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #f8f8f8;
+        }
+
+        .summary-row {
+            font-weight: bold;
+            background-color: #e0e0e0;
+        }
+
+        input {
+            width: 80%;
+            padding: 5px;
+            text-align: center;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 600px) {
+            th, td {
+                padding: 8px;
+            }
+            th {
+                font-size: 14px;
+            }
+            td {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <table>
+            <tr>
+                <th>名稱</th>
+                <th>分數</th>
+                <th>擁有</th>
+                <th>總分</th>
+            </tr>
+            <tr>
+                <td>技能</td>
+                <td>10</td>
+                <td><input type="number" value="177" min="0" id="skill-possess"></td>
+                <td id="skill-total">820</td> <!-- 177 * 10 -->
+            </tr>
+            <tr>
+                <td>寵物</td>
+                <td>15</td>
+                <td><input type="number" value="90" min="0" id="pet-possess"></td>
+                <td id="pet-total">900</td> <!-- 90 * 15 -->
+            </tr>
+            <tr>
+                <td>招式</td>
+                <td>1</td>
+                <td><input type="number" value="5531" min="0" id="skill-move-possess"></td>
+                <td id="move-total">273</td> <!-- (5531 / 10) * 1 -->
+            </tr>
+            <tr>
+                <td>祕寶</td>
+                <td>3</td>
+                <td><input type="number" value="520" min="0" id="treasure-possess"></td>
+                <td id="treasure-total">39</td> <!-- (520 / 10) * 3 -->
+            </tr>
+            <tr>
+                <td>騎寵</td>
+                <td>2</td>
+                <td><input type="number" value="332" min="0" id="riding-pet-possess"></td>
+                <td id="riding-pet-total">370</td> <!-- 332 * 2 -->
+            </tr>
+            <tr class="summary-row">
+                <td>綜合分數</td>
+                <td></td>
+                <td></td>
+                <td id="total-score">2402</td> <!-- 820 + 900 + 273 + 39 + 370 -->
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        // Function to update the total score when the value of "擁有" is changed
+        function updateTotal() {
+            // Calculate total score for each row based on "擁有"
+            var skillPossess = document.getElementById("skill-possess").value;
+            var petPossess = document.getElementById("pet-possess").value;
+            var movePossess = document.getElementById("skill-move-possess").value;
+            var treasurePossess = document.getElementById("treasure-possess").value;
+            var ridingPetPossess = document.getElementById("riding-pet-possess").value;
+
+            // Update total for each row
+            document.getElementById("skill-total").textContent = skillPossess * 10;
+            document.getElementById("pet-total").textContent = petPossess * 15;
+            document.getElementById("move-total").textContent = (movePossess / 10) * 1;
+            document.getElementById("treasure-total").textContent = (treasurePossess / 10) * 3;
+            document.getElementById("riding-pet-total").textContent = ridingPetPossess * 2;
+
+            // Calculate and update the overall total score
+            var totalScore = (
+                (skillPossess * 10) +
+                (petPossess * 15) +
+                ((movePossess / 10) * 1) +
+                ((treasurePossess / 10) * 3) +
+                (ridingPetPossess * 2)
+            );
+
+            document.getElementById("total-score").textContent = totalScore;
+        }
+
+        // Add event listeners to update total score when the "擁有" value changes
+        document.getElementById("skill-possess").addEventListener("input", updateTotal);
+        document.getElementById("pet-possess").addEventListener("input", updateTotal);
+        document.getElementById("skill-move-possess").addEventListener("input", updateTotal);
+        document.getElementById("treasure-possess").addEventListener("input", updateTotal);
+        document.getElementById("riding-pet-possess").addEventListener("input", updateTotal);
+
+        // Initialize the total score on page load
+        window.onload = updateTotal;
+    </script>
+
+</body>
+</html>
