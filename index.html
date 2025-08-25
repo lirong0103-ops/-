@@ -6,67 +6,97 @@
     <title>表格示例</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Arial', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f5f5f5;
+            background-color: #f4f4f9;
         }
 
         .container {
-            padding: 10px;
+            width: 80%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
         }
 
         table {
             width: 100%;
-            margin: 20px 0;
             border-collapse: collapse;
-            background-color: #ffffff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
         }
 
         th, td {
-            padding: 10px;
+            padding: 12px 20px;
             text-align: center;
-            border: 1px solid #ddd;
-        }
-
-        th {
-            background-color: #f4f4f4;
+            border: 1px solid #e0e0e0;
             font-size: 16px;
         }
 
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+
         td {
+            background-color: #f9f9f9;
+        }
+
+        td input {
+            width: 80%;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
             font-size: 14px;
+            text-align: center;
         }
 
         .total-row {
             font-weight: bold;
-            background-color: #f8f8f8;
+            background-color: #f0f0f0;
         }
 
         .summary-row {
             font-weight: bold;
-            background-color: #e0e0e0;
+            background-color: #f4f4f9;
+            color: #333;
         }
 
-        input {
-            width: 80%;
-            padding: 5px;
-            text-align: center;
-            font-size: 14px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+        .summary-row td {
+            font-size: 18px;
+            border-top: 3px solid #ddd;
         }
 
-        @media (max-width: 600px) {
+        .total-score {
+            font-size: 18px;
+            color: #4CAF50;
+        }
+
+        /* 手機響應設計 */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+
             th, td {
                 padding: 8px;
-            }
-            th {
                 font-size: 14px;
             }
-            td {
-                font-size: 12px;
+
+            td input {
+                width: 60%;
             }
         }
     </style>
@@ -74,6 +104,7 @@
 <body>
 
     <div class="container">
+        <h1>項目總分計算</h1>
         <table>
             <tr>
                 <th>名稱</th>
@@ -84,38 +115,38 @@
             <tr>
                 <td>技能</td>
                 <td>10</td>
-                <td><input type="number" value="177" min="0" id="skill-possess"></td>
-                <td id="skill-total">820</td> <!-- 177 * 10 -->
+                <td><input type="number" value="82" min="0" id="skill-possess"></td>
+                <td id="skill-total">820</td> <!-- 82 * 10 -->
             </tr>
             <tr>
                 <td>寵物</td>
                 <td>15</td>
-                <td><input type="number" value="90" min="0" id="pet-possess"></td>
-                <td id="pet-total">900</td> <!-- 90 * 15 -->
+                <td><input type="number" value="60" min="0" id="pet-possess"></td>
+                <td id="pet-total">900</td> <!-- 60 * 15 -->
             </tr>
             <tr>
                 <td>招式</td>
                 <td>1</td>
-                <td><input type="number" value="5531" min="0" id="skill-move-possess"></td>
-                <td id="move-total">273</td> <!-- (5531 / 10) * 1 -->
+                <td><input type="number" value="2730" min="0" id="skill-move-possess"></td>
+                <td id="move-total">273</td> <!-- (2730 / 10) * 1 -->
             </tr>
             <tr>
                 <td>祕寶</td>
                 <td>3</td>
-                <td><input type="number" value="520" min="0" id="treasure-possess"></td>
-                <td id="treasure-total">39</td> <!-- (520 / 10) * 3 -->
+                <td><input type="number" value="130" min="0" id="treasure-possess"></td>
+                <td id="treasure-total">39</td> <!-- (130 / 10) * 3 -->
             </tr>
             <tr>
                 <td>騎寵</td>
                 <td>2</td>
-                <td><input type="number" value="332" min="0" id="riding-pet-possess"></td>
-                <td id="riding-pet-total">370</td> <!-- 332 * 2 -->
+                <td><input type="number" value="185" min="0" id="riding-pet-possess"></td>
+                <td id="riding-pet-total">370</td> <!-- 185 * 2 -->
             </tr>
             <tr class="summary-row">
                 <td>綜合分數</td>
                 <td></td>
                 <td></td>
-                <td id="total-score">2402</td> <!-- 820 + 900 + 273 + 39 + 370 -->
+                <td id="total-score" class="total-score">2402</td> <!-- 820 + 900 + 273 + 39 + 370 -->
             </tr>
         </table>
     </div>
